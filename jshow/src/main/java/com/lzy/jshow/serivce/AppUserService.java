@@ -7,4 +7,6 @@ public interface AppUserService {
     AppUser searchById(Long id);
 
     AppUserDto login(AppUser appUser);
+
+    void test();
 }

@@ -3,6 +3,8 @@ package com.lzy.jshow;
 import com.lzy.jshow.entity.AppUserExample;
 import com.lzy.jshow.entity.SysPermission;
 import com.lzy.jshow.mapper.AppUserMapper;
+import com.lzy.jshow.serivce.AppUserService;
+import com.lzy.jshow.serivce.impl.AppUserServiceImpl;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +22,13 @@ class JshowApplicationTests {
     @Autowired
     private BCryptPasswordEncoder bCryptPasswordEncoder;
 
+    @Autowired
+    private AppUserService appUserService;
+
+    @Test
+    void test33(){
+        appUserService.test();
+    }
 
     @Test
     void test01() {

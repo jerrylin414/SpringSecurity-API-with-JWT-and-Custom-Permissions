@@ -40,29 +40,29 @@ public class JwtFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        String token = request.getHeader("token");
-        if (StringUtils.isBlank(token)) {
-            filterChain.doFilter(request, response);
-            return;
-        }
-        try {
-            DecodedJWT decodedJWT = TokenUtils.verify(token, configProperties.getTokenSign());
-            String userId = decodedJWT.getAudience().get(0);
-            String username = decodedJWT.getClaim("username").asString();
-            List<String> permissions = decodedJWT.getClaim("permissions").asList(String.class);
-
-            AppUserDto userDto = new AppUserDto();
-            userDto.setId(Long.valueOf(userId));
-            userDto.setUsername(username);
-
-            LoginUser loginUser = new LoginUser(userDto, permissions);
-            UsernamePasswordAuthenticationToken authToken =
-                    new UsernamePasswordAuthenticationToken(loginUser, null, loginUser.getAuthorities());
-            SecurityContextHolder.getContext().setAuthentication(authToken);
-
-        } catch (Exception e) {
-            throw new RuntimeException("invalid token");
-        }
+//        String token = request.getHeader("token");
+//        if (StringUtils.isBlank(token)) {
+//            filterChain.doFilter(request, response);
+//            return;
+//        }
+//        try {
+//            DecodedJWT decodedJWT = TokenUtils.verify(token, configProperties.getTokenSign());
+//            String userId = decodedJWT.getAudience().get(0);
+//            String username = decodedJWT.getClaim("username").asString();
+//            List<String> permissions = decodedJWT.getClaim("permissions").asList(String.class);
+//
+//            AppUserDto userDto = new AppUserDto();
+//            userDto.setId(Long.valueOf(userId));
+//            userDto.setUsername(username);
+//
+//            LoginUser loginUser = new LoginUser(userDto, permissions);
+//            UsernamePasswordAuthenticationToken authToken =
+//                    new UsernamePasswordAuthenticationToken(loginUser, null, loginUser.getAuthorities());
+//            SecurityContextHolder.getContext().setAuthentication(authToken);
+//
+//        } catch (Exception e) {
+//            throw new RuntimeException("invalid token");
+//        }
         filterChain.doFilter(request, response);
     }
 }

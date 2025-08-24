@@ -1,5 +1,6 @@
 package com.lzy.jshow.serivce.impl;
 
+import com.lzy.jshow.aspect.TestAspect;
 import com.lzy.jshow.dto.AppUserDto;
 import com.lzy.jshow.dto.LoginUser;
 import com.lzy.jshow.entity.AppUser;
@@ -54,5 +55,11 @@ public class AppUserServiceImpl extends BaseService implements AppUserService {
         userDto.setPassword(null);
         userDto.setToken(jwt);
         return userDto;
+    }
+
+    @Override
+    @TestAspect
+    public void test() {
+        System.out.println("test");
     }
 }
